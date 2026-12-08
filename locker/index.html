@@ -1488,8 +1488,8 @@ html,body{touch-action:pan-x pan-y}
 .rs-cnt{margin:0 0 8px;color:var(--muted);font-size:.9rem}
 .rs-pill{display:inline-block;padding:1px 10px;font-size:.82rem;background:color-mix(in srgb,var(--ice) 14%,var(--plate));color:var(--ice)}
 .pd-desc{max-width:70ch;margin:8px 0 6px;line-height:1.8}
-.pd-fit{display:block!important;margin:8px 0 6px;padding-left:1.2em;line-height:1.8;list-style:disc}
-.pd-fit li{display:list-item!important;margin:2px 0}
+.pd-fit{display:block!important;margin:8px 0 6px;padding-left:1.2em;line-height:1.8;list-style:none}
+.pd-fit li{display:block!important;margin:2px 0}
 .pd-note{color:var(--muted);font-size:.92rem;margin:4px 0 10px}
 .cur-yr{display:flex;align-items:center;gap:10px;margin:26px 0 10px;font-family:var(--serif-en);font-weight:500;font-size:1.2rem;color:var(--navy)}
 .cur-yr::before{content:"";width:4px;height:1.1em;background:var(--ice)}
@@ -1727,6 +1727,22 @@ html,body{touch-action:pan-x pan-y}
 .si-d1{animation-delay:.25s}.si-d2{animation-delay:1s}.si-d3{animation-delay:1.35s}
 html.si-on,html.si-on body{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.si-rise,.si-seal::after{animation:none}}
+
+/* paper: cool white, matches the site */
+.lkb{--pp:#ffffff;--pp2:#f1f5fa;--pi:#1f2b4f;--pm:#5b6788;--pg:#9fb0cc;--pl:#dde4ee}
+:root.is-dark .lkb{--pp:#131c33;--pp2:#18223f;--pi:#e6ebf4;--pm:#a9b4cc;--pg:#6f82ad;--pl:#2a3656}
+
+
+/* ===== AIHS unified look: square corners everywhere, no dot shapes ===== */
+:is(.jn-demo,.jn-sports button,.jn-k,.jn-grid button,.jn-row input,.jn-go,.jn-acc,.sp-pics .sp-pic,.nt-th,.icm .warp,.icm .panel,.icm input,.icm button,.icm select,.icm .file,.icm .sig,.icm .out .in,.icm .out img,.sa-card,[data-page] .sa-card,.prog-dlbtn,[data-page] .prog-dlbtn,.sp-btns .prog-dlbtn,.ct-a,.ct-ic,.bd-tabs button,.bd-view,.bd-hint,.bd-reset,.bd-card,.bd-plan,.cm3-view,.cm3-tip,.cm3-zb button,.cm3-z,.cm3-info,.cm3-list button,.cm3-st.g,.cmx-soon,.cmx-z,.lk input,.lk select,.lk textarea,.lk-box input,.lk-letter,.lk-styles button,.lk-years button,.lk-btn,.lk-tag,.lk-box,.lk-warn,.lk-item,.lk-item img,.lk-item .ic,.lk-lt,.lk-pad button,.lk-toast,.lkb-tabs b,.lkb-row,.lkb-chip,.lkb-detail,.lkb-att,.lkb-g .gi,.lkb-g .gi img,.lkb .lk-btn,.lkx-back,.ac-btn,.dl-btn,.cm-legend li,.ss-in,.ss-go,.news-submit-btn,.rs-in,.rules li,.nc-line,.pd-back,.nb-cap,.rg-btn,.cm-card,.rs-mode,.rs-mode button,.rs-lang button,.sp-char,.sp-pic,:root:not([data-theme=light]) .sp-pic,:root[data-theme=dark] .sp-pic,.oa-go,.vsw,.usl-btn){border-radius:0!important}
+.pr-dots button,.gl-dots i,.usl-dots i,.uv-dots i{width:14px!important;height:3px!important;border-radius:0!important;box-shadow:none!important}
+.pr-dots button[aria-current="true"],.gl-dots i.on,.usl-dots i.on,.uv-dots i.on{width:24px!important}
+.lk-dots i{border-radius:0!important}
+.lk-dot{border-radius:0!important;width:14px!important;height:3px!important}
+.cb-dot{border-radius:0!important;width:12px!important;height:3px!important;box-shadow:none!important}
+.lkb-dot{border-radius:0!important;width:3px!important;height:22px!important;margin-top:-11px!important}
+.sp-ul li::before{border-radius:0!important;width:9px!important;height:2px!important;top:.9em!important}
+.lkb-g.got .gi::after{border-radius:0!important}
 </style>
 <header class="topbar" id="topbar">
   <div class="wrap">
@@ -1743,10 +1759,7 @@ html.si-on,html.si-on body{overflow:hidden}
   <div class="sec lk">
     <div class="jn-demo" id="lk-demo" hidden>โหมดตัวอย่าง: ยังไม่ได้เชื่อมกับชีท ข้อมูลที่กรอกจะไม่ถูกบันทึกจริง (รหัสตัวอย่างของทุก locker คือ 123456)</div>
 
-    <div class="lk-sl">
-      <div><b>Secret Letter</b> <span>ส่งจดหมายนิรนามถึงเพื่อน ผู้รับจะไม่เห็นชื่อผู้ส่ง</span></div>
-      <a class="lk-btn sm" href="https://tally.so/r/e5RE1J" target="_blank" rel="noopener">เขียนจดหมาย</a>
-    </div>
+    
 
     <h3 class="lk-h">Lockers <span class="sc">ล็อกเกอร์ทั้งหมด</span></h3>
     <div class="lk-bar">
@@ -1776,7 +1789,11 @@ html.si-on,html.si-on body{overflow:hidden}
 <div class="lk-warp" id="lk-warp" hidden><span><i></i>กำลังเปิด locker…</span></div>
 <div class="lk-toast" id="lk-toast" hidden></div>
 </div></main>
-<footer class="lkx-foot">Aurora International High School · <a href="../">กลับไปเว็บหลัก</a></footer>
+<footer><div class="wrap">
+  <span class="sc">Aurora International High School</span>
+  <span>Samyan, Bang Rak, Bangkok, Est. 1947</span>
+  <span>#AIHS_Commu</span>
+</div></footer>
 <script>
 (function(){var root=document.documentElement,tbtn=document.getElementById('themebtn'),mq=matchMedia('(prefers-color-scheme: dark)');
 function isDark(){var t=root.getAttribute('data-theme');return t?t==='dark':mq.matches}
@@ -1836,7 +1853,7 @@ function demoList(rows){var per={};var s=(rows&&rows.length)?rows.map(function(r
 var autoY=true;function pickYear(){if(!autoY||!ALL.length)return;autoY=false;if(ALL.some(function(l){return l.year===year}))return;year=ALL.map(function(l){return l.year}).sort()[0];[].forEach.call($('lk-years').children,function(o){o.setAttribute('aria-pressed',o.dataset.y===year)})}
 function plate(l){return '<span class="lk-no">'+esc(l.no)+'</span><span class="lk-label"><b>'+esc(l.name_en||l.name)+'</b>'+(l.name_en&&l.name?'<small>'+esc(l.name)+'</small>':'')+'</span>'}
 function render(){pickYear();var q=$('lk-q').value.trim().toLowerCase();var list=ALL.slice().sort(function(p,q){return p.no<q.no?-1:p.no>q.no?1:0}).filter(function(l){return l.year===year&&(!q||(l.name_en+' '+l.name+' '+l.no).toLowerCase().indexOf(q)>=0)});
- var tot=ALL.filter(function(l){return l.year===year}).length;$('lk-count').textContent='Year '+year+' · '+tot+' ล็อกเกอร์'+(q?' · พบ '+list.length:'');
+ var tot=ALL.filter(function(l){return l.year===year}).length;$('lk-count').textContent='Year '+year+' / '+tot+' ล็อกเกอร์'+(q?' / พบ '+list.length:'');
  $('lk-grid').innerHTML=list.length?list.map(function(l){return '<button type="button" class="lk-door" data-id="'+esc(l.id)+'" data-pin="'+(l.pin?1:0)+'" aria-label="Locker '+esc(l.no)+' '+esc(l.name_en||l.name)+(l.pin?'':' ยังไม่ตั้งรหัส')+'">'+plate(l)+'</button>'}).join(''):'<p class="lk-empty">'+(ALL.length?'ไม่พบ locker':'ยังไม่มีรายชื่อนักเรียน')+'</p>'}
 $('lk-years').addEventListener('click',function(e){var b=e.target.closest('button[data-y]');if(!b)return;year=b.dataset.y;[].forEach.call(this.children,function(o){o.setAttribute('aria-pressed',o===b)});render()});
 $('lk-q').addEventListener('input',render);
@@ -1846,7 +1863,7 @@ var M=$('lk-modal'),B=$('lk-body'),lastFocus=null,code='';
 function close(){M.hidden=true;B.innerHTML='';code='';if(lastFocus&&lastFocus.focus)lastFocus.focus()}
 $('lk-x').onclick=close;M.addEventListener('click',function(e){if(e.target===M)close()});
 document.addEventListener('keydown',function(e){if(M.hidden)return;if(e.key==='Escape')return close();var pad=$('lk-pad');if(!pad||document.activeElement&&document.activeElement.tagName==='INPUT')return;if(/^\d$/.test(e.key)){[].filter.call(pad.children,function(b){return b.textContent===e.key})[0].click()}else if(e.key==='Backspace')pad.querySelector('[data-k=del]').click()});
-function head(t){return '<h4 id="lk-mt">'+t+'</h4><p class="lk-sub">Locker '+esc(cur.no)+' · '+esc(cur.name_en||cur.name)+'</p>'}
+function head(t){return '<h4 id="lk-mt">'+t+'</h4><p class="lk-sub">Locker '+esc(cur.no)+' / '+esc(cur.name_en||cur.name)+'</p>'}
 function say(t,c){var m=$('lk-m');if(m){m.textContent=t;m.className='lk-msg'+(c?' '+c:'')}}
 function dots(){var d=$('lk-dots');if(d)[].forEach.call(d.children,function(x,i){x.classList.toggle('on',i<code.length)})}
 function show(v){if(M.hidden)lastFocus=document.activeElement;M.hidden=false;code='';
@@ -1875,20 +1892,20 @@ function toast(t){var el=$('lk-toast');el.textContent=t;el.hidden=false;clearTim
 var TABS=[['all','ทั้งหมด'],['gift','ของขวัญ'],['letter','จดหมาย'],['notice','ประกาศ'],['alert','แจ้งเตือน'],['coll','ของสะสม']];
 function inTab(m){return tab==='all'||m.type===tab}
 function box(){if(!SES)return;var R=readSet(),MAIL=SES.mail;MAIL.forEach(function(m){m.read=!!R[m.id]});
- $('lkb-no').textContent='Locker '+SES.l.no;$('lkb-name').textContent=(SES.l.name_en||SES.l.name)+(SES.l.name_en&&SES.l.name?' · '+SES.l.name:'');
+ $('lkb-no').textContent='Locker '+SES.l.no;$('lkb-name').textContent=(SES.l.name_en||SES.l.name)+(SES.l.name_en&&SES.l.name?' / '+SES.l.name:'');
  $('lkb-tabs').innerHTML=TABS.map(function(t){var n=t[0]==='coll'?0:MAIL.filter(function(m){return(t[0]==='all'||m.type===t[0])&&!m.read}).length;return '<button type="button" role="tab" data-t="'+t[0]+'" aria-selected="'+(tab===t[0])+'">'+t[1]+(n?'<b>'+n+'</b>':'')+'</button>'}).join('');
  var coll=tab==='coll';$('lkb-mail').hidden=coll;$('lkb-coll').hidden=!coll;
  if(coll){var got=[];MAIL.forEach(function(m){if(m.claimed)(m.gifts||[]).forEach(function(g){got.push(giftHTML(g,false))})});$('lkb-collg').innerHTML=got.length?got.join(''):'<p class="lkb-empty">ยังไม่มีของสะสม</p>';return}
  var L=MAIL.filter(inTab),un=L.filter(function(m){return!m.read}).length,gl=L.filter(function(m){return m.gifts&&m.gifts.length&&!m.claimed}).length;
- $('lkb-cnt').textContent=L.length+' รายการ'+(un?' · ยังไม่อ่าน '+un:'');$('lkb-readall').disabled=!un;$('lkb-claimall').disabled=!gl;$('lkb-claimall').textContent=gl?'รับของทั้งหมด ('+gl+')':'รับของทั้งหมด';
- $('lkb-list').innerHTML=L.length?L.map(function(m){var hg=m.gifts&&m.gifts.length;return '<button type="button" class="lkb-row t-'+m.type+(m.read?' read':'')+'" data-m="'+esc(m.id)+'" aria-current="'+(sel===m.id)+'">'+(m.read?'':'<span class="lkb-dot" aria-label="ยังไม่อ่าน"></span>')+'<span class="lkb-ic">'+TI[m.type]+'</span><span class="lkb-rt"><span class="tt">'+esc(m.title)+'</span><small>'+esc(m.from)+' · '+esc(fdate(m.at))+'</small></span>'+(hg?'<span class="lkb-chip'+(m.claimed?' done':'')+'">'+(m.claimed?'รับแล้ว':'มีของ')+'</span>':'')+'</button>'}).join(''):'<p class="lkb-empty">ไม่มีรายการ</p>';
+ $('lkb-cnt').textContent=L.length+' รายการ'+(un?' / ยังไม่อ่าน '+un:'');$('lkb-readall').disabled=!un;$('lkb-claimall').disabled=!gl;$('lkb-claimall').textContent=gl?'รับของทั้งหมด ('+gl+')':'รับของทั้งหมด';
+ $('lkb-list').innerHTML=L.length?L.map(function(m){var hg=m.gifts&&m.gifts.length;return '<button type="button" class="lkb-row t-'+m.type+(m.read?' read':'')+'" data-m="'+esc(m.id)+'" aria-current="'+(sel===m.id)+'">'+(m.read?'':'<span class="lkb-dot" aria-label="ยังไม่อ่าน"></span>')+'<span class="lkb-ic">'+TI[m.type]+'</span><span class="lkb-rt"><span class="tt">'+esc(m.title)+'</span><small>'+esc(m.from)+' / '+esc(fdate(m.at))+'</small></span>'+(hg?'<span class="lkb-chip'+(m.claimed?' done':'')+'">'+(m.claimed?'รับแล้ว':'มีของ')+'</span>':'')+'</button>'}).join(''):'<p class="lkb-empty">ไม่มีรายการ</p>';
  var m=MAIL.filter(function(x){return x.id===sel&&inTab(x)})[0];$('lkb-split').classList.toggle('reading',!!m);
  if(!m){$('lkb-detail').innerHTML='<p class="lkb-empty">เลือกรายการเพื่ออ่าน</p>';return}
- var crest=(document.querySelector('.brand img')||{}).src||'';var h='<button class="lk-link lkb-back" type="button" id="lkb-back">← กลับไปที่รายการ</button><div class="lkb-lh">'+(crest?'<img src="'+crest+'" alt="">':'')+'<span>Aurora International High School</span></div><div class="lkb-dh t-'+m.type+'"><span class="lkb-ic">'+TI[m.type]+'</span><div><h3>'+esc(m.title)+'</h3><small>'+TYPE[m.type]+' · '+esc(m.from)+' · '+esc(fdate(m.at,1))+'</small></div></div>';
+ var crest=(document.querySelector('.brand img')||{}).src||'';var h='<button class="lk-link lkb-back" type="button" id="lkb-back">← กลับไปที่รายการ</button><div class="lkb-lh">'+(crest?'<img src="'+crest+'" alt="">':'')+'<span>Aurora International High School</span></div><div class="lkb-dh t-'+m.type+'"><span class="lkb-ic">'+TI[m.type]+'</span><div><h3>'+esc(m.title)+'</h3><small>'+TYPE[m.type]+' / '+esc(m.from)+' / '+esc(fdate(m.at,1))+'</small></div></div>';
  if(m.letter){var l=m.letter;h+='<article class="lk-lt '+esc(l.style)+'"><p class="to">To '+esc(l.to)+'</p><p class="m">'+esc(l.msg)+'</p>'+(l.hint?'<p class="h">คำใบ้: '+esc(l.hint)+'</p>':'')+'<p class="s">— Anonymous</p></article>'}
  else h+='<p class="lkb-body">'+esc(m.body)+'</p>';
  var lk=m.link?'<a class="lk-btn ghost lkb-link" href="'+esc(m.link)+'" target="_blank" rel="noopener">เปิดลิงก์ใน Drive</a>':'';
- if(m.gifts&&m.gifts.length)h+='<div class="lkb-att"><h4>Enclosures · ของที่แนบมา</h4><div class="lkb-gifts">'+m.gifts.map(function(g){return giftHTML(g,m.claimed)}).join('')+'</div><div class="lkb-acts"><button class="lk-btn" type="button" id="lkb-claim" '+(m.claimed?'disabled':'')+'>'+(m.claimed?'รับแล้ว · อยู่ในของสะสม':'รับของ')+'</button>'+lk+'</div>'+(!m.claimed&&m.hasLink?'<p class="lkb-note">กดรับของแล้วจะเปิดลิงก์ได้</p>':'')+'</div>';
+ if(m.gifts&&m.gifts.length)h+='<div class="lkb-att"><h4>Enclosures ของที่แนบมา</h4><div class="lkb-gifts">'+m.gifts.map(function(g){return giftHTML(g,m.claimed)}).join('')+'</div><div class="lkb-acts"><button class="lk-btn" type="button" id="lkb-claim" '+(m.claimed?'disabled':'')+'>'+(m.claimed?'รับแล้ว อยู่ในของสะสม':'รับของ')+'</button>'+lk+'</div>'+(!m.claimed&&m.hasLink?'<p class="lkb-note">กดรับของแล้วจะเปิดลิงก์ได้</p>':'')+'</div>';
  else if(lk)h+='<div class="lkb-acts">'+lk+'</div>';
  $('lkb-detail').innerHTML=h;$('lkb-back').onclick=function(){sel=null;box()};
  if($('lkb-claim'))$('lkb-claim').onclick=function(){claim([m])}}
@@ -1910,5 +1927,14 @@ fetch('https://docs.google.com/spreadsheets/d/'+SID+'/gviz/tq?tqx=out:csv&sheet=
  if(!API){DEMO=true;$('lk-demo').hidden=false;return load()}
  fetch(API+(API.indexOf('?')>=0?'&':'?')+'action=lockers').then(function(r){return r.json()}).then(function(r){if(!r||!r.ok||!r.lockers)throw 0;ALL=r.lockers;render()}).catch(function(){DEMO=true;$('lk-demo').hidden=false;load()})});
 addEventListener('hashchange',function(){if(location.hash==='#locker'&&!DEMO&&API)load()});
+})();
+</script>
+<script>
+/* text from sheets: strip dot separators so none ever shows */
+(function(){var R=/\s*[\u00b7\u2022\u2219\u22c5\u30fb]\s*/g,SK={SCRIPT:1,STYLE:1,TEXTAREA:1,NOSCRIPT:1};
+function clean(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode;return p&&!SK[p.nodeName]&&!(p.isContentEditable)&&/[\u00b7\u2022\u2219\u22c5\u30fb]/.test(n.nodeValue)?1:2}}),n,L=[];while(n=w.nextNode())L.push(n);
+ L.forEach(function(n){n.nodeValue=n.nodeValue.replace(R,function(m,o,s){return (o===0||o+m.length===s.length)?'':' '})})}
+var t=0;function run(){t=0;clean(document.body)}run();
+new MutationObserver(function(){if(!t)t=setTimeout(run,60)}).observe(document.body,{childList:true,subtree:true,characterData:true});
 })();
 </script>
